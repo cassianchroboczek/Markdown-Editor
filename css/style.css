@@ -1,0 +1,108 @@
+/* ---------- Variablen ---------- */
+:root {
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --page-margin: 20mm;
+  --border: #d0d7de;
+}
+
+/* ---------- Grundlayout ---------- */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Toolbar ---------- */
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  margin: 0 auto 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+header button {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #f6f8fa;
+  cursor: pointer;
+}
+
+header button:hover { background: #eaeef2; }
+
+/* ---------- Editor + Vorschau ---------- */
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+}
+
+#editor {
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  border: none;
+  border-right: 1px solid var(--border);
+  outline: none;
+  resize: none;
+  font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+#preview {
+  overflow: auto;
+  padding: 24px;
+  background: #eceff1;
+}
+
+/* ---------- A4-Seiten ---------- */
+#pages {
+  width: var(--page-w);
+  margin: 0 auto;
+}
+
+.page {
+  width: var(--page-w);
+  height: var(--page-h);
+  padding: var(--page-margin);
+  margin-bottom: 16px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+}
+
+/* Feste Höhe: daran misst pagination.js, ob eine Seite voll ist */
+.page > .markdown-body {
+  height: 100%;
+  overflow: hidden;
+  font-size: 12pt;
+}
+
+/* ---------- PDF / Druck ---------- */
+@page { size: A4; margin: 0; }
+
+@media print {
+  header, #editor { display: none; }
+  html, body, main, #preview { display: block; height: auto; overflow: visible; padding: 0; background: none; }
+  #pages { zoom: 1 !important; }
+  /* Minimal unter 297mm, damit Rundungsfehler keine leeren Seiten erzeugen */
+  .page { height: 296.9mm; margin: 0; box-shadow: none; break-after: page; }
+  .page:last-child { break-after: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
