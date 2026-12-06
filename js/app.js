@@ -59,11 +59,6 @@ function insertPageBreak() {
   render();
 }
 
-function exportPdf() {
-  render();
-  window.print(); // Im Druckdialog "Als PDF sichern" wählen
-}
-
 // Tab-Taste fügt Einrückung ein statt den Fokus zu wechseln
 editor.addEventListener('keydown', (ev) => {
   if (ev.key !== 'Tab') return;
@@ -75,7 +70,6 @@ editor.addEventListener('keydown', (ev) => {
 editor.addEventListener('input', scheduleRender);
 window.addEventListener('resize', fitToPane);
 document.getElementById('btn-break').addEventListener('click', insertPageBreak);
-document.getElementById('btn-pdf').addEventListener('click', exportPdf);
 
 /* ---------- Start ---------- */
 editor.value = localStorage.getItem(STORAGE_KEY) ?? SAMPLE;

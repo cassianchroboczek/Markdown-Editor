@@ -10,6 +10,13 @@ function newPage() {
   const body = document.createElement('div');
   body.className = 'markdown-body';
   page.appendChild(body);
+
+  // Seitenzahl (sichtbar nur, wenn #pages die Klasse "with-page-numbers" hat)
+  const number = document.createElement('span');
+  number.className = 'page-number';
+  number.textContent = pagesEl.children.length + 1;
+  page.appendChild(number);
+
   pagesEl.appendChild(page);
   return body;
 }
