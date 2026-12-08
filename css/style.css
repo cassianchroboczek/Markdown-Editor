@@ -14,6 +14,12 @@
   color-scheme: light dark;
 }
 
+/* Querformat: Breite und Höhe der Seiten tauschen (Klasse setzt app.js) */
+:root.landscape {
+  --page-w: 297mm;
+  --page-h: 210mm;
+}
+
 /* Dark Mode automatisch nach Geräte-Einstellung (A4-Seiten bleiben weiß) */
 @media (prefers-color-scheme: dark) {
   :root {
@@ -159,14 +165,14 @@ dialog {
 }
 
 /* ---------- PDF / Druck ---------- */
-@page { size: A4; margin: 0; }
+/* @page (A4 hoch/quer) steht im <style id="page-style"> und wird von app.js gesetzt */
 
 @media print {
   header, #editor { display: none; }
   html, body, main, #preview { display: block; height: auto; overflow: visible; padding: 0; background: none; }
   #pages { zoom: 1 !important; }
-  /* Minimal unter 297mm, damit Rundungsfehler keine leeren Seiten erzeugen */
-  .page { height: 296.9mm; margin: 0; box-shadow: none; break-after: page; }
+  /* Minimal unter der Seitenhöhe, damit Rundungsfehler keine leeren Seiten erzeugen */
+  .page { height: calc(var(--page-h) - 0.1mm); margin: 0; box-shadow: none; break-after: page; }
   .page:last-child { break-after: auto; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

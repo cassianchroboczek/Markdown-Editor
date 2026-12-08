@@ -3,6 +3,10 @@
 const editor = document.getElementById('editor');
 
 const STORAGE_KEY = 'md-editor-text';
+const ORIENTATION_KEY = 'md-editor-landscape';
+
+const landscapeButton = document.getElementById('btn-landscape');
+const pageStyle = document.getElementById('page-style');
 
 const SAMPLE = `# Willkommen
 
@@ -59,6 +63,20 @@ function insertPageBreak() {
   render();
 }
 
+// Hoch- oder Querformat für das ganze Dokument (Vorschau + PDF)
+function setLandscape(on) {
+  document.documentElement.classList.toggle('landscape', on);
+  landscapeButton.setAttribute('aria-pressed', on);
+  // @page lässt sich nicht per Klasse umschalten, daher direkt setzen
+  pageStyle.textContent = `@page { size: A4 ${on ? 'landscape' : 'portrait'}; margin: 0; }`;
+  localStorage.setItem(ORIENTATION_KEY, on);
+}
+
+function toggleLandscape() {
+  setLandscape(landscapeButton.getAttribute('aria-pressed') !== 'true');
+  render(); // Seiten haben neue Maße -> neu umbrechen
+}
+
 // Tab-Taste fügt Einrückung ein statt den Fokus zu wechseln
 editor.addEventListener('keydown', (ev) => {
   if (ev.key !== 'Tab') return;
@@ -70,7 +88,9 @@ editor.addEventListener('keydown', (ev) => {
 editor.addEventListener('input', scheduleRender);
 window.addEventListener('resize', fitToPane);
 document.getElementById('btn-break').addEventListener('click', insertPageBreak);
+landscapeButton.addEventListener('click', toggleLandscape);
 
 /* ---------- Start ---------- */
 editor.value = localStorage.getItem(STORAGE_KEY) ?? SAMPLE;
+setLandscape(localStorage.getItem(ORIENTATION_KEY) === 'true');
 render();

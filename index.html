@@ -7,11 +7,13 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5.5.1/github-markdown-light.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <style id="page-style"></style>
 </head>
 <body>
   <header>
     <h1>Markdown Editor</h1>
     <button id="btn-sync" aria-pressed="true" title="Editor und Vorschau gemeinsam scrollen">Sync-Scroll</button>
+    <button id="btn-landscape" aria-pressed="false" title="Alle Seiten im Querformat anzeigen und exportieren">Querformat</button>
     <button id="btn-break" title="Fügt an der Cursorposition einen Seitenumbruch ein">Seitenumbruch</button>
     <button id="btn-pdf">Als PDF exportieren</button>
   </header>
@@ -21,8 +23,6 @@
       <div id="pages"></div>
     </section>
   </main>
-
-  <!-- Export-Fenster: öffnet sich beim Klick auf "Als PDF exportieren" -->
   <dialog id="export-dialog">
     <form method="dialog">
       <label><input type="checkbox" id="opt-page-numbers" checked> Seitenzahlen</label>
